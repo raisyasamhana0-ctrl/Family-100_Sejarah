@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family 100 - Sejarah Indonesia</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap');
+
+:root {
+  --pink:#efb6cf;
+  --pink-dark:#bd648f;
+  --pink-light:#fff0f6;
+  --cream:#fffaf0;
+  --sage:#dcebe2;
+  --sage-dark:#648c79;
+  --brown:#71566a;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Nunito',sans-serif;
+  color:var(--brown);
+  background:
+    radial-gradient(circle at 10% 10%,#f8dce9 0 2px,transparent 3px),
+    radial-gradient(circle at 90% 80%,#dcebe2 0 3px,transparent 4px),
+    #fff8f8;
+  background-size:55px 55px;
+}
+button,input{font-family:inherit}
+button{cursor:pointer;border:0}
+.container{
+  width:min(950px,94%);
+  margin:auto;
+  padding:25px 0 45px;
+}
+header{text-align:center;margin-bottom:25px}
+.ribbon{
+  display:inline-block;
+  background:#d982a9;
+  color:white;
+  padding:8px 28px;
+  border-radius:30px;
+  font-weight:900;
+  letter-spacing:2px;
+  box-shadow:0 4px 0 #c66d96;
+}
+h1{
+  color:#bd648f;
+  font-size:clamp(30px,7vw,55px);
+  margin:15px 0 2px;
+  font-weight:900;
+}
+.subtitle{color:#8e7486;font-weight:700}
+.flower{color:#d982a9;font-size:22px}
+.card{
+  background:rgba(255,255,255,.94);
+  border:2px solid #f4d6e3;
+  border-radius:22px;
+  padding:22px;
+  margin:16px 0;
+  box-shadow:0 7px 20px #b97d9515;
+}
+h2{color:#bd648f;margin-top:0}
+.teams{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.team{
+  border-radius:18px;
+  padding:17px;
+  text-align:center;
+  background:#fff0f6;
+  border:2px solid #f3c8db;
+}
+.team:nth-child(2){
+  background:#eaf3ed;
+  border-color:#c9dfd1;
+}
+.team input{
+  width:100%;
+  text-align:center;
+  border:0;
+  background:transparent;
+  font-size:18px;
+  font-weight:900;
+  color:#9d587b;
+  outline:none;
+}
+.team:nth-child(2) input{color:#648c79}
+.score{font-size:38px;font-weight:900;margin:5px}
+.rounds{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+.round-btn{
+  padding:10px 18px;
+  border-radius:30px;
+  background:#f7e5ed;
+  color:#a65d80;
+  font-weight:900;
+}
+.round-btn.active{
+  background:#ce7da2;
+  color:white;
+}
+.progress{
+  height:13px;
+  border-radius:20px;
+  background:#f4e6ed;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress div{
+  height:100%;
+  background:linear-gradient(90deg,#e9a8c5,#a6cbb7);
+  width:0%;
+  transition:.3s;
+}
+.question{
+  background:linear-gradient(135deg,#fff0f6,#fffaf0);
+  border:2px dashed #e7a8c4;
+  border-radius:20px;
+  padding:22px;
+  text-align:center;
+  margin-bottom:17px;
+}
+.question small{
+  color:#bd648f;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.question h2{font-size:clamp(18px,4vw,25px);margin:12px 0}
+.points-label{
+  display:inline-block;
+  background:#f3d9e6;
+  padding:5px 15px;
+  border-radius:20px;
+  font-weight:900;
+  color:#a65d80;
+}
+.answer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 15px;
+  background:#faf4f7;
+  border:1px solid #f0dce6;
+  border-radius:13px;
+  margin:9px 0;
+}
+.answer.hidden .answer-text{
+  filter:blur(5px);
+  user-select:none;
+}
+.answer-text{font-weight:800}
+.answer-value{
+  background:#dcebe2;
+  color:#648c79;
+  border-radius:10px;
+  padding:5px 12px;
+  font-weight:900;
+}
+.answer button{
+  background:#d982a9;
+  color:white;
+  border-radius:9px;
+  padding:8px 13px;
+  font-weight:800;
+}
+.answer button:disabled{
+  background:#b6cdbf;
+  cursor:default;
+}
+.controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:18px;
+}
+.main-btn{
+  background:#ce7da2;
+  color:white;
+  border-radius:13px;
+  padding:12px 20px;
+  font-weight:900;
+  box-shadow:0 4px 0 #ad5c83;
+}
+.main-btn.green{
+  background:#82a994;
+  box-shadow:0 4px 0 #648c79;
+}
+.main-btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+.winner-select{
+  width:100%;
+  padding:12px;
+  border:2px solid #efd2df;
+  border-radius:12px;
+  color:#8e5875;
+  background:white;
+  font-weight:800;
+  margin-top:10px;
+}
+.notice{
+  text-align:center;
+  color:#947c8c;
+  font-size:13px;
+  font-weight:700;
+  margin-top:13px;
+}
+.hidden-screen{display:none}
+footer{text-align:center;color:#a98a9c;font-size:13px;margin-top:25px}
+@media(max-width:550px){
+  .teams{gap:8px}
+  .card{padding:15px}
+  .answer{padding:10px}
+  .answer button{padding:7px 9px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="flower">🌸 🎀 🌷</div>
+  <div class="ribbon">LET'S PLAY TOGETHER!</div>
+  <h1>FAMILY 100</h1>
+  <div class="subtitle">SEJARAH INDONESIA</div>
+  <p>Perjuangan Mempertahankan Kemerdekaan & Orde Lama</p>
+  <div class="flower">🌷 ✿ 🌸</div>
+</header>
+
+<section class="card">
+  <h2>🎀 Papan Skor</h2>
+  <div class="teams">
+    <div class="team">
+      <input id="name1" value="TEAM 1" maxlength="16">
+      <div class="score" id="score1">0</div>
+      <small>POINTS</small>
+    </div>
+    <div class="team">
+      <input id="name2" value="TEAM 2" maxlength="16">
+      <div class="score" id="score2">0</div>
+      <small>POINTS</small>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🌷 Pilih Babak</h2>
+  <div class="rounds" id="roundButtons"></div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <p class="notice" id="progressText">0 / 100 poin babak ini</p>
+</section>
+
+<section class="card" id="gameArea">
+  <div class="question">
+    <small id="questionType">SOAL UTAMA • TEAM 1</small>
+    <h2 id="questionText">Pertanyaan akan muncul di sini</h2>
+    <span class="points-label" id="questionPoints">40 POIN</span>
+  </div>
+
+  <div id="answerList"></div>
+
+  <div id="stealArea" style="display:none">
+    <h3 style="color:#bd648f;text-align:center">🎀 Siapa yang berhasil menjawab?</h3>
+    <select class="winner-select" id="winner">
+      <option value="0">Pilih tim pemenang</option>
+      <option value="1">Team 1</option>
+      <option value="2">Team 2</option>
+    </select>
+  </div>
+
+  <div class="controls">
+    <button class="main-btn green" id="nextBtn" onclick="nextQuestion()">Soal Selanjutnya ➜</button>
+  </div>
+  <p class="notice" id="instruction">Buka jawaban satu per satu untuk mendapatkan poin.</p>
+</section>
+
+<section class="card hidden-screen" id="finishArea">
+  <div style="text-align:center">
+    <div style="font-size:55px">🏆</div>
+    <h2>SELAMAT!</h2>
+    <h3 id="winnerText"></h3>
+    <p>Babak ini telah selesai. Total 100 poin berhasil dimainkan!</p>
+    <button class="main-btn" onclick="nextRound()">Lanjut ke Babak Berikutnya 🌸</button>
+  </div>
+</section>
+
+<section class="card hidden-screen" id="finalArea">
+  <div style="text-align:center">
+    <div style="font-size:60px">👑</div>
+    <h2>GRAND WINNER!</h2>
+    <h1 id="champion"></h1>
+    <h3>HASIL AKHIR PERMAINAN</h3>
+    <p id="finalScores"></p>
+    <button class="main-btn" onclick="restart()">Main Lagi 🎀</button>
+  </div>
+</section>
+
+<footer>
+  Made with ♡ for History Class <br>
+  🌸 FAMILY 100 - SEJARAH INDONESIA 🌸
+</footer>
+</div>
+
+<script>
+const rounds = [
+{
+ name:"BABAK 1",
+ questions:[
+  {
+   type:"SOAL UTAMA • TEAM 1",
+   question:"Sebutkan tokoh yang berperan dalam mempertahankan kemerdekaan Indonesia!",
+   team:1, total:40,
+   answers:[
+    ["Jenderal Sudirman",16],
+    ["Bung Tomo",10],
+    ["Mohammad Hatta",8],
+    ["Soekarno",6]
+   ]
+  },
+  {
+   type:"SOAL UTAMA • TEAM 2",
+   question:"Sebutkan peristiwa perjuangan mempertahankan kemerdekaan Indonesia!",
+   team:2,total:40,
+   answers:[
+    ["Pertempuran Surabaya",16],
+    ["Pertempuran Ambarawa",10],
+    ["Bandung Lautan Api",8],
+    ["Pertempuran Medan Area",6]
+   ]
+  },
+  {
+   type:"SOAL REBUTAN • KEDUA TIM",
+   question:"Sebutkan hasil perundingan yang dilakukan Indonesia dengan Belanda!",
+   team:0,total:20,
+   answers:[
+    ["Perjanjian Linggarjati",8],
+    ["Perjanjian Renville",6],
+    ["Perjanjian Roem-Royen",4],
+    ["Konferensi Meja Bundar",2]
+   ]
+  }
+ ]
+},
+{
+ name:"BABAK 2",
+ questions:[
+  {
+   type:"SOAL UTAMA • TEAM 1",
+   question:"Sebutkan isi atau kebijakan penting pada masa awal kemerdekaan Indonesia!",
+   team:1,total:40,
+   answers:[
+    ["Pembentukan KNIP",16],
+    ["Pembentukan BKR",10],
+    ["Pembentukan kementerian",8],
+    ["Pembagian wilayah provinsi",6]
+   ]
+  },
+  {
+   type:"SOAL UTAMA • TEAM 2",
+   question:"Sebutkan ciri-ciri kehidupan politik pada masa Demokrasi Terpimpin!",
+   team:2,total:40,
+   answers:[
+    ["Kekuasaan presiden sangat besar",16],
+    ["Peran DPR dibatasi",10],
+    ["Muncul konsep Nasakom",8],
+    ["Peran militer meningkat",6]
+   ]
+  },
+  {
+   type:"SOAL REBUTAN • KEDUA TIM",
+   question:"Sebutkan peristiwa penting yang terjadi pada masa Orde Lama!",
+   team:0,total:20,
+   answers:[
+    ["Pemilu 1955",8],
+    ["Dekret Presiden 1959",6],
+    ["Konfrontasi Indonesia-Malaysia",4],
+    ["Peristiwa G30S 1965",2]
+   ]
+  }
+ ]
+},
+{
+ name:"BABAK 3",
+ questions:[
+  {
+   type:"SOAL UTAMA • TEAM 1",
+   question:"Sebutkan tokoh yang berperan dalam peristiwa Proklamasi Kemerdekaan!",
+   team:1,total:40,
+   answers:[
+    ["Soekarno",16],
+    ["Mohammad Hatta",10],
+    ["Ahmad Soebardjo",8],
+    ["Sayuti Melik",6]
+   ]
+  },
+  {
+   type:"SOAL UTAMA • TEAM 2",
+   question:"Sebutkan peristiwa penting dalam perjalanan pemerintahan Orde Lama!",
+   team:2,total:40,
+   answers:[
+    ["Proklamasi Kemerdekaan 1945",16],
+    ["Pemilu pertama 1955",10],
+    ["Dekret Presiden 5 Juli 1959",8],
+    ["Supersemar 1966",6]
+   ]
+  },
+  {
+   type:"SOAL REBUTAN • KEDUA TIM",
+   question:"Sebutkan negara yang terlibat dalam Konferensi Meja Bundar!",
+   team:0,total:20,
+   answers:[
+    ["Indonesia",8],
+    ["Belanda",6],
+    ["BFO",4],
+    ["UNCI sebagai mediator",2]
+   ]
+  }
+ ]
+}
+];
+
+let roundIndex=0;
+let questionIndex=0;
+let scores=[0,0];
+let roundScores=[0,0];
+let answered=[];
+let finished=false;
+
+const $=id=>document.getElementById(id);
+
+function teamName(n){
+ return $("name"+n).value.trim() || "TEAM "+n;
+}
+
+function updateScores(){
+ $("score1").textContent=scores[0];
+ $("score2").textContent=scores[1];
+ $("progressBar").style.width=roundScores.reduce((a,b)=>a+b,0)+"%";
+ $("progressText").textContent=
+ roundScores.reduce((a,b)=>a+b,0)+" / 100 poin babak ini";
+}
+
+function drawRounds(){
+ $("roundButtons").innerHTML=rounds.map((r,i)=>`
+ <button class="round-btn ${i===roundIndex?'active':''}"
+ onclick="selectRound(${i})">${r.name}</button>
+ `).join("");
+}
+
+function selectRound(i){
+ if(i>roundIndex && !finished)return;
+ roundIndex=i;
+ questionIndex=0;
+ roundScores=[0,0];
+ answered=[];
+ finished=false;
+ $("finishArea").classList.add("hidden-screen");
+ $("finalArea").classList.add("hidden-screen");
+ $("gameArea").classList.remove("hidden-screen");
+ drawRounds();
+ showQuestion();
+}
+
+function showQuestion(){
+ const q=rounds[roundIndex].questions[questionIndex];
+ answered=Array(q.answers.length).fill(false);
+ $("questionType").textContent=q.type;
+ $("questionText").textContent=q.question;
+ $("questionPoints").textContent=q.total+" POIN";
+
+ $("stealArea").style.display=q.team===0?"block":"none";
+ $("winner").value="0";
+
+ $("answerList").innerHTML=q.answers.map((a,i)=>`
+ <div class="answer hidden" id="ans${i}">
+   <span class="answer-text">${i+1}. ${a[0]}</span>
+   <span class="answer-value">${a[1]} pts</span>
+   <button onclick="reveal(${i})" id="btn${i}">BUKA</button>
+ </div>
+ `).join("");
+
+ $("instruction").textContent=q.team===0
+ ? "Pilih tim yang berhasil memenangkan soal rebutan."
+ : "Soal diberikan khusus kepada "+teamName(q.team)+".";
+ $("nextBtn").textContent=questionIndex===2
+ ?"Selesaikan Babak 🏆":"Soal Selanjutnya ➜";
+ $("nextBtn").disabled=false;
+ updateScores();
+}
+
+function reveal(i){
+ if(answered[i])return;
+ const q=rounds[roundIndex].questions[questionIndex];
+ let team=q.team;
+ if(team===0){
+  team=Number($("winner").value);
+  if(!team){
+   alert("Pilih tim yang memenangkan soal rebutan terlebih dahulu!");
+   return;
+  }
+ }
+ answered[i]=true;
+ const row=$("ans"+i);
+ row.classList.remove("hidden");
+ $("btn"+i).disabled=true;
+ $("btn"+i).textContent="TERBUKA";
+
+ scores[team-1]+=q.answers[i][1];
+ roundScores[team-1]+=q.answers[i][1];
+ updateScores();
+
+ if(answered.every(Boolean)){
+  $("instruction").textContent="Semua jawaban sudah dibuka! Lanjutkan ke soal berikutnya.";
+ }
+}
+
+function nextQuestion(){
+ if(questionIndex<2){
+  questionIndex++;
+  showQuestion();
+ }else{
+  finishRound();
+ }
+}
+
+function finishRound(){
+ $("gameArea").classList.add("hidden-screen");
+ const total=roundScores[0]+roundScores[1];
+
+ $("finishArea").classList.remove("hidden-screen");
+ $("winnerText").innerHTML=
+ total===100
+ ?"🎉 "+teamName(roundScores[0]>roundScores[1]?1:2)+" memperoleh skor tertinggi!"
+ :"Babak selesai! Total poin yang berhasil dikumpulkan: "+total+" dari 100.";
+
+ $("roundButtons").innerHTML=rounds.map((r,i)=>`
+ <button class="round-btn ${i===roundIndex?'active':''}"
+ onclick="selectRound(${i})">${r.name}</button>
+ `).join("");
+}
+
+function nextRound(){
+ if(roundIndex<2){
+  selectRound(roundIndex+1);
+ }else{
+  showFinal();
+ }
+}
+
+function showFinal(){
+ $("finishArea").classList.add("hidden-screen");
+ $("finalArea").classList.remove("hidden-screen");
+ $("finalArea").scrollIntoView({behavior:"smooth"});
+ let winner=scores[0]===scores[1]?"SERI!":
+ teamName(scores[0]>scores[1]?1:2);
+ $("champion").textContent=winner;
+ $("finalScores").innerHTML=
+ teamName(1)+": <b>"+scores[0]+" poin</b><br>"+
+ teamName(2)+": <b>"+scores[1]+" poin</b>";
+ $("roundButtons").innerHTML=rounds.map(r=>
+ `<button class="round-btn">${r.name} ✓</button>`).join("");
+}
+
+function restart(){
+ scores=[0,0];
+ roundScores=[0,0];
+ roundIndex=0;
+ questionIndex=0;
+ finished=false;
+ selectRound(0);
+ updateScores();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+drawRounds();
+showQuestion();
+</script>
+</body>
+</html>
